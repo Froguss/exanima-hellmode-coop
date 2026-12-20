@@ -1,0 +1,9 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <Canvas Width="64" Height="64">
+    <Path Fill="#24232B" Data="M32,0 L60,15 V43 L32,64 L4,43 V15 Z"/>
+    <Path Stroke="#D48550" StrokeThickness="1.6" Data="M23,8 L7,17 V41 L27,56 M41,8 L57,17 V41 L37,56" />
+    <Path Fill="#F4844E" Data="M32,54 C18,49 13,41 19,29 L23,33 C21,22 35,18 31,7 C43,14 42,24 39,29 L47,22 C47,30 54,41 38,50 L42,42 Z"/>
+    <Path Fill="#FFCD80" Data="M32,54 C24,49 22,43 27,37 L29,41 C29,34 36,31 34,23 C45,34 32,38 41,35 C45,42 38,50 32,54 Z"/>
+    <Path Fill="#FFF3C9" Data="M32,54 L30,46 L34,41 L35,47 Z"/>
+  </Canvas>
+</Viewbox>
