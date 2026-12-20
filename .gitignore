@@ -1,0 +1,26 @@
+/dist/
+/obj/
+/bin/
+.vs/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+*.rpk
+*.rfp
+*.rsg
+*.rcp
+*.log
+*.ini
+*.set
+*.lnk
+Game/
+UEMM/
+Profile/
+TestProfile/
+Test-*/
+Exanima Hell Mode Co-op/
+.hm-*/

@@ -1,0 +1,25 @@
+@echo off
+setlocal
+cd /d "%~dp0" || exit /b 1
+set "FRAME=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
+set "CSC=%FRAME%\csc.exe"
+if not exist "%CSC%" (
+  echo Windows .NET Framework 4.x compiler missing.
+  exit /b 1
+)
+if not exist "dist" mkdir "dist"
+if not exist "obj" mkdir "obj"
+set "COMMON=/nologo /optimize+ /platform:x64 /codepage:65001 /warnaserror+"
+set "UI=/r:%FRAME%\WPF\PresentationCore.dll /r:%FRAME%\WPF\PresentationFramework.dll /r:%FRAME%\WPF\WindowsBase.dll /r:System.Xaml.dll"
+set "ZIP=/r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll"
+set "SOURCES=src\Version.cs src\Installer.cs src\Selection.cs src\WindowsShell.cs src\Setup.cs"
+set "ASSETS=/resource:src\Setup.xaml,Setup.xaml /resource:src\Ember.xaml,Ember.xaml /resource:obj\Start-Hellmode-Coop.exe,Start-Hellmode-Coop.exe"
+"%CSC%" %COMMON% %UI% /out:obj\MakeIcon.exe tools\MakeIcon.cs || exit /b 1
+obj\MakeIcon.exe src\Ember.xaml obj\Ember.ico || exit /b 1
+"%CSC%" %COMMON% /target:winexe /win32icon:obj\Ember.ico /r:System.Windows.Forms.dll /out:obj\Start-Hellmode-Coop.exe src\Version.cs src\Launcher.cs || exit /b 1
+"%CSC%" %COMMON% %UI% %ZIP% %ASSETS% /win32icon:obj\Ember.ico /win32manifest:src\app.manifest /target:winexe /out:dist\Hellmode-Coop-Setup.exe %SOURCES% || exit /b 1
+echo Built dist\Hellmode-Coop-Setup.exe
+if /i not "%~1"=="test" exit /b 0
+"%CSC%" %COMMON% %UI% %ZIP% %ASSETS% /main:Tests /out:obj\Tests.exe %SOURCES% tests\Tests.cs || exit /b 1
+obj\Tests.exe
+exit /b %errorlevel%
