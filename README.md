@@ -2,13 +2,38 @@
 
 A Windows installer for playing **Exanima Hell Mode with UEMM 0.7.1**. It creates a separate game folder, launcher and save profile. Your Steam files stay in place.
 
-**Alpha 0.2.0** · Windows x64 · 12 GB free space · .NET Framework 4.8
+**Alpha 0.2.2** · Windows x64 · 12 GB free space · .NET Framework 4.8
+
+[Download v0.2.2-alpha](https://github.com/Froguss/exanima-hellmode-coop/releases/tag/v0.2.2-alpha)
+
+- **Already on 0.2.1?** Choose **Update** on both PCs. You can continue your campaign.
+- **New player or using 0.2.0?** Choose **Setup**. If you have an older installation, select a different parent folder and keep the original folder with its saves. Setup does not migrate campaigns.
 
 ![The setup window with Steam detected, individual ZIP selectors and a choice of destination](docs/setup.png)
 
-## What you need
+## Update an existing 0.2.1 game
 
-Get **Hellmode-Coop-Setup.exe** from Releases. If you downloaded a setup ZIP, extract it first. Each player also needs their own Steam game and these three original mod archives.
+Both players can keep their campaign. Each PC needs its existing 0.2.1 installation and a clean Steam copy of Exanima 0.9.5.2g. The updater works without the three mod ZIPs.
+
+1. Close Exanima and the UEMM launcher. Copy the entire `Profile\ExanimaCoop` folder somewhere safe before testing.
+2. Extract the update ZIP and open **Hellmode-Coop-Update.exe**. Confirm the two folders. For a custom location, browse to `Start-Hellmode-Coop.exe` in the co-op folder and `Exanima.exe` in the original Steam folder.
+3. Click **Update to 0.2.2**. Wait for the success message. Select **Verify files** on both PCs. Check for the same 0.2.2 and UEMM 0.7.1 result, then start the game with your usual shortcut.
+
+The updater replaces only `Game\Resource.rpk`. Keep `Resource.rpk.0.2.1.bak` in the co-op folder. To undo the data change, close the game and UEMM and select **Restore 0.2.1** on each PC. This does not undo gameplay or restore saves. The existing launcher still has its original file version. **Verify files** reads the installed data version and checks 18 game files and two UEMM files without changing them.
+
+## What changed
+
+**0.2.2** uses the Steam menu scene and title. The Exanima logo is expected. Hell Mode still supplies the campaign. The old menu had an actor wearing a missing item and its title overlapped the multiplayer text. This version also fixes 15 more loot entries, including Level 2 greaves, goblets, tankards and a broom. Two old hammer entries use the available Hammer05 model in place of Hammer03.
+
+**0.2.1** introduced the container fixes included here.
+
+Some Level 1 chests showed **Unable to resolve item** when opened. Setup now corrects outdated model names for padded and layered gambesons, mail shirts and dice in 17 loot entries across Levels 1, 2, 3, 4 and 7. Item stats, drop rates and chest locations stay the same.
+
+Existing saves can retain items generated before these fixes. Neither tool rewrites saved items.
+
+## What you need for a fresh install
+
+Extract the setup ZIP and open **Hellmode-Coop-Setup.exe**. Each player also needs their own Steam game and these three original mod archives.
 
 | Input | Required version | Where to get it |
 | --- | --- | --- |
@@ -19,7 +44,7 @@ Get **Hellmode-Coop-Setup.exe** from Releases. If you downloaded a setup ZIP, ex
 
 Join the [Council of Conservers Discord](https://discord.com/invite/KWrCfZbskt) to view the Hell Mode posts. Keep all three mod ZIPs **unextracted**. They may have different names and live in different folders or on different drives.
 
-## Install
+## Install a new copy
 
 1. Close Exanima and UEMM. Open **Hellmode-Coop-Setup.exe**. If setup misses your game, click **Browse** beside Exanima and select the original `Exanima.exe` in your Steam library.
 2. Drop the ZIPs on the window or browse for them separately. You can also select all three at once. Setup can find matching archives beside the installer or a selected ZIP.
@@ -31,9 +56,9 @@ The default install location is `%LOCALAPPDATA%\Games\Exanima Hell Mode Co-op`. 
 
 ## Play together
 
-Use this setup on **both PCs**. Start a fresh campaign. On the host, select **Steam → Host → Invite only** and start hosting. Invite the other player from the in-game **F1** panel. The join code alone is insufficient in Invite only mode.
+Use the same data version on **both PCs**. On the host, select **Steam → Host → Invite only** and start hosting. Invite the other player from the in-game **F1** panel. The join code alone is insufficient in Invite only mode.
 
-On the other PC, select **Steam → Join** in the co-op launcher, enter the host’s code and click **Connect**. Wait for both players to appear before the host selects **Begin**. Create both characters on Level 1. On a continued game, use **Possess** for the correct available character.
+On the other PC, select **Steam → Join** in the co-op launcher, enter the host’s code and click **Connect**. For a new campaign, wait for both players to appear before the host selects **Begin**. Create both characters on Level 1. For an existing campaign, have the host select **Continue**, then use **Possess** for the correct available character.
 
 Set super sampling to **High** as recommended by Hell Mode. Check both players’ equipment and save/rejoin behavior early in the run.
 
@@ -41,6 +66,7 @@ Set super sampling to **High** as recommended by Hell Mode. Check both players�
 
 - **Backups.** Close Exanima and UEMM and copy the entire `Profile\ExanimaCoop` folder to a safe location. The host’s campaign lives under `HostSaves\Exanima` inside that folder.
 - **First named save.** On a fresh character, open the Esc menu, resume, then reopen it before choosing Save. Confirm the game displays **Saved as**. UEMM can reject a named copy before the first regular save exists.
+- **Rejoining or traveling.** Make a named checkpoint before changing levels. If a load shows an error, close the client completely before joining again. Preserve both sets of logs before another launch. Use default logging for long sessions. Detailed logs can fill up before the failure.
 - **File mismatch.** Check the versions in the table. Use the original ZIPs and clean Steam game files. Renaming a ZIP is fine. Repacking it changes the file check.
 - **Existing install.** Use the launcher inside it or select a different parent folder. Keep each copy and its profile together. Older Test-001 copies use their original launcher and `TestProfile` folder. Setup does not migrate saves.
 - **Removal.** Back up your profile first. Remove the separate installation folder and any shortcut you created. The folder contains its co-op saves.
@@ -49,10 +75,12 @@ Set super sampling to **High** as recommended by Hell Mode. Check both players�
 
 This is a data-only integration. It applies Hell Mode, overlays Patch 3, retains two additional Steam actor templates and keeps the Steam executable unchanged. It omits Hell Mode’s executable changes to body and race limits, spawn placement and portal appearance. It leaves UEMM networking and save logic unchanged.
 
-The reference build passed an invite-only host test with The Unknown, Level 1, a named save and a reload. The first load reported one missing database object, and the title text overlaps. Two-player synchronization, reconnects, combat and later levels still need live testing.
+The Level 1 host test reproduced the old gambeson error. After the fix, a test chest showed both gambesons, a mail shirt and dice on three opens without an item error. The test used guaranteed drops near spawn. The installer keeps the original map and loot rolls.
+
+In 0.2.2, a host loaded copies of Level 2 and Level 1 saves through the menu in one session and exited cleanly. A live client still needs to test repeated Possess, travel in both directions and sustained Level 2 play. The cause of the client crashes and physics stall is unresolved. The earlier first-load database warning also needs a fresh campaign check.
 
 ## Building from source
 
-Run `build.cmd` on 64-bit Windows with the .NET Framework 4.8 compiler. The output is `dist\Hellmode-Coop-Setup.exe`. Run `build.cmd test` for local checks and UI previews. [Build and release notes](docs/BUILD.md) cover the optional full installation test.
+Run `build.cmd` on 64-bit Windows with the .NET Framework 4.8 compiler. It creates both EXEs in `dist`. Run `build.cmd test` for local checks and UI previews. [Build and release notes](docs/BUILD.md) cover installation and rollback tests.
 
 This independent installer was created with assistance from ChatGPT. Credit belongs to Bare Mettle for Exanima, the Hell Mode creators and patch contributors for their mod, and Veliathon for UEMM. No affiliation or endorsement is implied. The installer contains only the setup tool and its launcher. Game data, third-party mods, profiles and saves are excluded.
