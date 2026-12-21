@@ -8,7 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 
-internal sealed class Installer {
+internal sealed partial class Installer {
     static readonly Dictionary<string, string> Sources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase) {
         {"Exanima.exe", "AF9033C7857565DDF2E842A486B0A158B32375A8F95E18B69F4E171B919B6F70"},
         {"Apparel.rpk", "C3EE22DAC504624D7696EFAB57DF4666A90257F431C2BEACE3DC4388C9CE869D"},
@@ -39,7 +39,7 @@ internal sealed class Installer {
         {"HellmodeTex.rpk", "4DBFC573706DA49F4A17FB0B0E371F2CCAF5A253F88BEFC0EDF2D012C840582E"},
         {"Objects.rpk", "59A5462E6AC5FE7A95217A526CA6EF43DC737157B36B61EC0B29DB7444D4CAB8"},
         {"Objlib.rpk", "48380C2178546A2D18637A5EE3477013595D4EC9AF01206D3C036852C7FD48FD"},
-        {"Resource.rpk", "F7FCB4E943CEB4EE61BA69A563CF7F694FAF309D30E5D1381DBEE3A44462C255"},
+        {"Resource.rpk", "4A92AFA4E9A588116191D91422AE9E6436C212DE4D581810D631A2E0138084C8"},
         {"Sound.rpk", "1071ACF85C5EFBBF96D04DCF9F66DEC91A6402801A2B97BB0AA00E98C6DE807A"},
         {"Textures.rpk", "2119179EA3217EA9EEAAE6946C0F5E22074A17688B369FEA626ECCC7B3D215B6"},
         {"Exanima.rfp", "F8BA1010E79EBCD3E7879ACD67BC95D2AA71EF8A1536096F6CCD4514898D9208"},
@@ -185,6 +185,7 @@ internal sealed class Installer {
                     if (!file.Name.EndsWith(ext, StringComparison.Ordinal) || file.FullName.Length != prefix.Length + file.Name.Length)
                         throw new InvalidDataException("Unexpected file " + file.FullName);
                     string key = file.Name.Substring(0, file.Name.Length - ext.Length);
+                    if (group == "Resource" && KeepSteamMenu(key)) continue;
                     var entry = new Entry {Size = file.Length, Zip = file};
                     if (group == "Resource" && key == "actors.rpk") {
                         MergeActors(index[key], entry, actors);
@@ -193,6 +194,8 @@ internal sealed class Installer {
                     index[key] = entry;
                 }
             }
+            // Repair the final overlay only. Earlier archives have different level layouts.
+            if (group == "Resource") RepairLevels(index, false);
             using (var output = new FileStream(Path.Combine(target, path), FileMode.CreateNew, FileAccess.Write))
                 index.Write(output, this);
         }
