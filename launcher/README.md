@@ -1,13 +1,6 @@
-# Hell Mode Co-op launcher 0.3.2 alpha
+# Hell Mode Co-op launcher 0.3.2 Alpha
 
-For an existing Windows x64 Hell Mode Co-op 0.2.2 installation with UEMM 0.7.1 and Steam Exanima 0.9.5.2g.
-
-## Install
-
-1. Exit Exanima, UEMM and Party Frames. Keep a backup of your previous launcher and profile.
-2. Extract this ZIP. Replace only `Start-Hellmode-Coop.exe` in the folder containing `Game`, `Profile` and `UEMM`. The source folder is optional. For manual recovery, you can also copy `Client-Frames.cmd` next to the launcher.
-3. Open `Start-Hellmode-Coop.exe` and choose **Extras**. Settings save automatically and apply the next time you start a game.
-4. Return to **Steam** or **Manual** to host or join. Launching UEMM directly skips the custom options.
+[Download Setup or Update](../README.md) to install the launcher. Use the **Hell Mode Co-op** desktop shortcut or `Start-Hellmode-Coop.exe`. Open **Extras** to change options. Each PC saves its own settings for the next game. Launching UEMM directly skips these options.
 
 ## Extra night vision gear
 
@@ -43,7 +36,7 @@ Party frames runs as a separate overlay from this same executable. Its tray icon
 ## If the client has no frames
 
 1. Check **Extras → Party frames** on the joining PC. Start from the updated launcher and use windowed mode. After joining, create or possess a character and meet the host on the same level.
-2. Look for the Party Frames icon in the Windows tray, including its hidden icons. Check **Show party frames** and **Always visible** to test the display outside combat. If the icon is missing, run `Client-Frames.cmd` next to the new launcher while the client game is open. This starts only the overlay, in combat-only mode.
+2. Look for the Party Frames icon in the Windows tray, including its hidden icons. Check **Show party frames** and **Always visible** to test the display outside combat. If the icon is missing, open a command prompt in the co-op folder and run `Start-Hellmode-Coop.exe --party-hud join 0` while the client game is open. This starts only the overlay, in combat-only mode.
 3. Check the time and message in `PartyFrames-status.txt` beside the launcher. The file records the last foreground status without character names or images. If you need help, share that status and your game display mode. Keep full game logs private.
 
 The overlay waits up to two minutes for the game window. An unavailable focus value leaves health and stamina visible. If health data is still loading, the frame shows **Waiting for vitals**.
