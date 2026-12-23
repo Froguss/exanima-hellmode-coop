@@ -8,9 +8,9 @@ Use a writable folder on 64-bit Windows with .NET Framework 4.8. The build uses 
 build.cmd test
 ```
 
-The outputs are `dist\Hellmode-Coop-Setup.exe` for new installations and `dist\Hellmode-Coop-Update.exe` for existing 0.2.1 players. The embedded launcher sets APPDATA only for the UEMM process and passes the generated game folder with --game-dir. The launcher contains no game data.
+The outputs are `dist\Hellmode-Coop-Setup.exe` for new installations and `dist\Hellmode-Coop-Update.exe` for players on 0.2.1, 0.2.2 or a previous 0.3.2 build. The embedded launcher sets APPDATA only for the UEMM process and passes the generated game folder with --game-dir. The launcher contains no game data.
 
-The test command compiles the same installer sources into a local test runner. It checks file selection, duplicate destination handling, invalid archives and embedded resources. It renders the setup, compact and completion views into `obj` using example paths. To refresh the README preview, copy `obj\setup.png` to `docs\setup.png`.
+Both tools embed the same executable built by `launcher\build.cmd`. The test command checks both embedded launchers and exercises backup, rollback and repeat updates in a throwaway folder. It also compiles the same installer sources into a local test runner. It checks file selection, duplicate destination handling, invalid archives and embedded resources. It renders the setup, compact and completion views into `obj` using example paths. To refresh the README preview, copy `obj\setup.png` to `docs\setup.png`.
 
 ## Integration tests
 
@@ -48,7 +48,7 @@ Use a fresh campaign with matching builds on both PCs. Check chests near the loc
 
 1. Commit the repository contents, including the README and preview. Leave local build products, game files, mod ZIPs, logs and save profiles out of Git.
 2. Run the tests above. Check the final installation against the pinned hashes in `src\Installer.cs`.
-3. For an approved prerelease, use the tag `v0.2.2-alpha`. Package the updater and full setup separately, with one EXE per ZIP. Copy the release description from [RELEASE.md](RELEASE.md).
+3. For an approved prerelease, attach the two EXEs directly to `v0.3.2-alpha`. Keep local ZIPs and build folders out of the assets. Copy the release description from [RELEASE.md](RELEASE.md).
 4. Hash the exact file you upload with `Get-FileHash -Algorithm SHA256`. Local compiler timestamps can change the hash on rebuild.
 
 Both executables are unsigned. Each player obtains their own licensed game and mod archives.
