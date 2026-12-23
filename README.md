@@ -2,6 +2,21 @@
 
 A Windows installer for playing **Exanima Hell Mode with UEMM 0.7.1**. It creates a separate game folder, launcher and save profile. Your Steam files stay in place.
 
+## Launcher 0.3.2 alpha
+
+[Download the launcher update](https://github.com/Froguss/exanima-hellmode-coop/releases/tag/v0.3.2-alpha) · [Extras, controls and rollback](launcher/README.md)
+
+**Already playing on 0.2.2?** Keep your campaign. Close Exanima, UEMM and Party Frames. Back up `Profile\ExanimaCoop` and your old launcher somewhere safe. Replace only `Start-Hellmode-Coop.exe` beside `Game`, `Profile` and `UEMM`, then use your usual shortcut. If you're starting fresh or using an older version, install or update to 0.2.2 below first.
+
+Open **Extras** in the launcher before starting the game.
+
+- **Party frames** start on. In windowed mode, enter combat stance to see your teammates' portraits, stamina, injuries and focus. Each player can turn the display off independently.
+- **Extra night vision gear** starts off. The host sets **Max players** to the party size including the host. When enabled, each supported drop gets one extra copy per additional slot at its usual location, even if friends join later. **Only newly generated areas get the extra gear.** Visited areas keep their saved loot.
+
+A host loaded, saved and reopened a copy of a 0.2.2 campaign with the gear option switched on and then off. The item database matched the 0.2.2 comparison run. Remote pickup, rejoining and level changes still need multiplayer testing.
+
+## Base game setup and update
+
 **Alpha 0.2.2** · Windows x64 · 12 GB free space · .NET Framework 4.8
 
 [Download v0.2.2-alpha](https://github.com/Froguss/exanima-hellmode-coop/releases/tag/v0.2.2-alpha)
@@ -21,7 +36,7 @@ Both players can keep their campaign. Each PC needs its existing 0.2.1 installat
 
 The updater replaces only `Game\Resource.rpk`. Keep `Resource.rpk.0.2.1.bak` in the co-op folder. To undo the data change, close the game and UEMM and select **Restore 0.2.1** on each PC. This does not undo gameplay or restore saves. The existing launcher still has its original file version. **Verify files** reads the installed data version and checks 18 game files and two UEMM files without changing them.
 
-## What changed
+## What changed in the base installation
 
 **0.2.2** uses the Steam menu scene and title. The Exanima logo is expected. Hell Mode still supplies the campaign. The old menu had an actor wearing a missing item and its title overlapped the multiplayer text. This version also fixes 15 more loot entries, including Level 2 greaves, goblets, tankards and a broom. Two old hammer entries use the available Hammer05 model in place of Hammer03.
 
