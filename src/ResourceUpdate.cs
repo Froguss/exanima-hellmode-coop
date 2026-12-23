@@ -26,10 +26,10 @@ internal sealed partial class Installer {
     }
 
     static void RequireClosed() {
-        foreach (string name in new [] {"Exanima", "Exanima Co-op"}) {
+        foreach (string name in new [] {"Exanima", "Exanima Co-op", "Start-Hellmode-Coop"}) {
             var open = Process.GetProcessesByName(name);
             foreach (var p in open) p.Dispose();
-            if (open.Length > 0) throw new IOException("Close Exanima and the UEMM launcher, then try again.");
+            if (open.Length > 0) throw new IOException("Close Exanima, UEMM and Party Frames in the system tray, then try again.");
         }
     }
 

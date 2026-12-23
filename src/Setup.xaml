@@ -68,7 +68,7 @@
           <ContentControl Name="Logo" Width="55" Height="55" Margin="0,0,16,0"/>
           <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
             <TextBlock Text="SETUP   /   ALPHA" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Copper}" HorizontalAlignment="Right"/>
-            <TextBlock Text="v0.2.2" Style="{StaticResource Help}" HorizontalAlignment="Right" Margin="0,3,0,0"/>
+            <TextBlock Text="v0.3.2" Style="{StaticResource Help}" HorizontalAlignment="Right" Margin="0,3,0,0"/>
           </StackPanel>
           <StackPanel VerticalAlignment="Center">
             <TextBlock Text="Hell Mode Co-op" FontSize="26" FontWeight="SemiBold"/>
