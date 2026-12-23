@@ -35,8 +35,8 @@ def exercise(binary, argv):
             full._show_extras(True)
             test_root.update_idletasks()
             assert full.extras_shown and full.extras_panel.winfo_manager() == 'pack'
-            assert list(full.extras_rows) == ['start_torch', 'party_loyal', KEY, NV_KEY]
-            for name in (KEY,'party_loyal',NV_KEY):
+            assert list(full.extras_rows) == ['start_torch', 'party_loyal', KEY, ALWAYS_KEY, NV_KEY]
+            for name in (KEY,ALWAYS_KEY,'party_loyal',NV_KEY):
                 row = full.extras_rows[name]
                 assert row.winfo_reqwidth() <= full.extras_panel.winfo_reqwidth()
                 assert row.winfo_manager() == 'pack'
@@ -67,8 +67,12 @@ def exercise(binary, argv):
         assert enabled({}) is True
         assert enabled({'extras': {KEY: False}}) is False
         first = Form()
-        assert list(first.extras_rows) == ['start_torch', 'party_loyal', KEY, NV_KEY]
+        assert list(first.extras_rows) == ['start_torch', 'party_loyal', KEY, ALWAYS_KEY, NV_KEY]
         assert not first.extras_vars[NV_KEY].get()
+        assert not first.extras_vars[ALWAYS_KEY].get()
+        assert first.extras_rows[ALWAYS_KEY].label.cget('text') == 'Always visible'
+        first.extras_rows[ALWAYS_KEY]._toggle()
+        assert always_visible(settings.load())
         first.extras_rows[NV_KEY]._toggle()
         assert first.extras_rows[KEY].label.cget('text') == 'Party frames'
         assert first.extras_vars[KEY].get()
@@ -80,11 +84,13 @@ def exercise(binary, argv):
         assert second.extras_vars[NV_KEY].get()
         for role in ('host','join'):
             assert KEY not in app.XT.launch_values(second.s,role)
+            assert ALWAYS_KEY not in app.XT.launch_values(second.s,role)
             assert NV_KEY not in app.XT.launch_values(second.s,role)
             second._on_started({'ok':True, 'pid':306},role)
             assert calls.pop()[0]=='continued' and not calls
         second.extras_rows[KEY]._toggle()
         third = Form()
+        assert third.extras_vars[ALWAYS_KEY].get()
         assert third.extras_vars[KEY].get() and third.extras_vars['party_loyal'].get()
         for role in ('host','join'):
             third._on_started({'ok':False},role)
@@ -95,6 +101,7 @@ def exercise(binary, argv):
             assert calls.pop()==('continued',started,role,body)
             kind, command, options = calls.pop()
             assert kind=='hud' and command==[binary,'--party-hud',role,'5032']
+            assert options['env']['HELLMODE_HUD_ALWAYS']=='1'
             assert options['cwd']==os.path.dirname(binary)
             assert not calls
         assert overlay_command(binary,{}, {'ok':True},'host')[-1]=='0'
@@ -123,6 +130,9 @@ def exercise(binary, argv):
             assert overlay_command(binary, {}, reply, 'join')[-1] == '461'
         subprocess.run = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 1)
         assert not start_host(binary, launch, opts, True)['ok'] and not launches
+        third.extras_rows[ALWAYS_KEY]._toggle()
+        assert not always_visible(settings.load())
+        assert not Form().extras_vars[ALWAYS_KEY].get()
         third.extras_rows[NV_KEY]._toggle()
         assert not night_enabled(settings.load()) and enabled(settings.load())
         result.write('PASS: night vision settings, host counts, join isolation and preparation failure.\n')
