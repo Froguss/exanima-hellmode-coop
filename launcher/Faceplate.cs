@@ -127,8 +127,13 @@ namespace HellMode {
             using(var back=new LinearGradientBrush(new Rectangle(47,5,213,73),Color.FromArgb(245,7,6,5),Color.FromArgb(132,7,6,6),0f))
                 g.FillRectangle(back,51,8,209,62);
             g.FillRectangle(Brushes.Black,55,26,207,45);
-            Meter(g,28,m.Endurance,m.Life,true);
-            Meter(g,49,m.Focus,m.Capacity,false);
+            if(!m.HasVitals){
+                g.DrawString("Waiting for vitals",SystemFonts.DefaultFont,Brushes.Silver,86,40);
+            }else{
+                Meter(g,28,m.Endurance,m.Life,true);
+                if(m.HasFocus)Meter(g,49,m.Focus,m.Capacity,false);
+                else g.DrawString("Focus unavailable",SystemFonts.DefaultFont,Brushes.Silver,86,51);
+            }
             Line(g,0x524c40,.9f,64,26,259,26,261,28,261,68,259,70,60,70);
             Line(g,0x91856c,.8f,77,26,159,26);
             using(var p=new Pen(C(0x8b8066),.8f)){

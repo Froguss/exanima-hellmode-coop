@@ -5,8 +5,12 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
 namespace HellMode {
+    internal interface IGameView {
+        bool Read(long address,byte[] data);
+        long Ptr(long address);
+    }
     // Layout only applies to the Steam build used by the 0.2.2 installer.
-    internal sealed class GameLink : IDisposable {
+    internal sealed class GameLink : IDisposable, IGameView {
         internal const string ExeHash="AF9033C7857565DDF2E842A486B0A158B32375A8F95E18B69F4E171B919B6F70";
         internal readonly Process Game;
         internal readonly long Base;
@@ -32,12 +36,12 @@ namespace HellMode {
             if(handle==IntPtr.Zero)throw new UnauthorizedAccessException("Cannot read the co-op game.");
         }
         public void Dispose(){CloseHandle(handle);Game.Dispose();}
-        internal bool Read(long address, byte[] data) {
+        public bool Read(long address, byte[] data) {
             IntPtr got;
             return address>=65536 && address<=0x7fffffffffffL-data.Length &&
                 ReadProcessMemory(handle,(IntPtr)address,data,(IntPtr)data.Length,out got)&&got.ToInt64()==data.Length;
         }
         readonly byte[] word=new byte[8];
-        internal long Ptr(long address){return Read(address,word)?BitConverter.ToInt64(word,0):0;}
+        public long Ptr(long address){return Read(address,word)?BitConverter.ToInt64(word,0):0;}
     }
 }
