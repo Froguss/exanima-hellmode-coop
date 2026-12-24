@@ -1,0 +1,60 @@
+name: Windows installer checks
+
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the published 0.3.2 Alpha windows and embedded launcher
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Add-Type -AssemblyName UIAutomationClient
+          $base = 'https://github.com/Froguss/exanima-hellmode-coop/releases/download/v0.3.2-alpha'
+          $expected = [ordered]@{
+            Setup = 'a555c6cee5ae1ca343ae97d0ef5dfcded1fc5f9170d16a84a1a381a2170e5dbb'
+            Update = '757c7d815e3917e6647955ddb93201e81e16ccf68489443b26b16452ce51ca7b'
+          }
+          $launcherHash = '69b4c175852043bdad8e09c90f54cbee7ccff92566fb6a88a47ee73400769de7'
+          $dir = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'Co-op smoke test')
+          foreach ($tool in $expected.Keys) {
+            $name = "Hellmode-Coop-$tool.exe"
+            $path = Join-Path $dir.FullName $name
+            Invoke-WebRequest "$base/$name" -UseBasicParsing -OutFile $path
+            if ((Get-FileHash $path).Hash -ne $expected[$tool]) { throw "Unexpected $name download" }
+            $assembly = [Reflection.Assembly]::LoadFile($path)
+            $stream = $assembly.GetManifestResourceStream('Start-Hellmode-Coop.exe')
+            try {
+              if ((Get-FileHash -InputStream $stream).Hash -ne $launcherHash) { throw 'Unexpected launcher' }
+            } finally { $stream.Dispose() }
+            $process = Start-Process -FilePath $path -WorkingDirectory $dir.FullName -PassThru
+            try {
+              for ($n = 0; $n -lt 100; $n++) {
+                Start-Sleep -Milliseconds 200
+                $process.Refresh()
+                if ($process.HasExited) { throw "$name exited during startup" }
+                if ($process.MainWindowHandle -ne [IntPtr]::Zero) { break }
+              }
+              if ($process.MainWindowHandle -eq [IntPtr]::Zero) { throw "$name did not show a window" }
+              $window = [System.Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
+              $title = $process.MainWindowTitle
+              if ($window.Current.ClassName -eq '#32770' -or $title -notlike "Hell Mode Co-op*$tool*") {
+                throw "Unexpected dialog for $name - $title"
+              }
+              if ($window.Current.BoundingRectangle.Width -lt 500) { throw "Unexpected window size for $name" }
+              Write-Host "PASS $name opened $title with the expected launcher"
+            } finally {
+              if (!$process.HasExited) { $process.Kill() }
+              $process.Dispose()
+            }
+          }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and run the .NET Framework tests
+        shell: cmd
+        run: call build.cmd test
