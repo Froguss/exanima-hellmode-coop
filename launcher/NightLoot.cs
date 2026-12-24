@@ -21,7 +21,8 @@ namespace HellMode {
         internal static byte[] Slice(byte[] data,int start,int count){
             var part=new byte[count];Buffer.BlockCopy(data,start,part,0,count);return part;
         }
-        static string Field(byte[] data,int at){return Encoding.ASCII.GetString(data,at,16).TrimEnd('\0');}
+        static readonly char[] NullPadding = { '\0' };
+        static string Field(byte[] data,int at){return Encoding.ASCII.GetString(data,at,16).TrimEnd(NullPadding);}
         sealed class Entry {
             internal int Id,Kind,At,Size;
             internal byte[] Bytes;

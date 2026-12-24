@@ -9,7 +9,7 @@ using System.Windows.Forms;
 using System.Reflection;
 [assembly: AssemblyTitle("Hell Mode Co-op")]
 [assembly: AssemblyVersion("0.3.2.0")]
-[assembly: AssemblyInformationalVersion("0.3.2-alpha")]
+[assembly: AssemblyInformationalVersion("0.3.2-alpha+net48.1")]
 namespace HellMode {
     internal sealed class Start : ApplicationContext {
         const string PluginHash="BC8DE6C160600855101647DD42720A05A5C827C63769BFAF8381763CE77B2540";

@@ -29,6 +29,7 @@ namespace HellMode {
 
     internal sealed class Session {
         const int Player=0x4f0830, Motile=0x31b4c8, Sim=0x302038, Character=0x311de8;
+        static readonly char[] NameTerminator = { '\0' };
         readonly IGameView link;
         readonly Team team;
         readonly long origin;
@@ -83,7 +84,7 @@ namespace HellMode {
                     int peer=I(c+0x124);
                     if(!team.Includes(id,peer)||Members.Exists(m=>m.Id==peer))continue;
                     if(!link.Read(c,identity)||BitConverter.ToInt64(identity,0)!=origin+Character||BitConverter.ToInt32(identity,0x124)!=peer)continue;
-                    string name=Encoding.GetEncoding(1252).GetString(identity,12,16).Split('\0')[0].Trim();
+                    string name=Encoding.GetEncoding(1252).GetString(identity,12,16).Split(NameTerminator, 2)[0].Trim();
                     if(name.Length==0||name.Any(Char.IsControl))name=peer==Team.Host?"Host":"Teammate";
                     Members.Add(new Member{Actor=actor,Character=c,Id=peer,Name=name});
                 }
