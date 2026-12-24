@@ -57,6 +57,9 @@ internal sealed partial class Installer {
     internal const string Folder = "Exanima Hell Mode Co-op";
     internal const string Launcher = "Start-Hellmode-Coop.exe";
     readonly byte[] Buffer = new byte[1024 * 1024];
+    // Use the array overloads available in the Windows .NET Framework 4.8 runtime.
+    static readonly char[] NullPadding = { '\0' };
+    static readonly char[] DirectoryEnd = { '\\' };
     static readonly Encoding Latin = Encoding.GetEncoding(28591);
     const uint Magic = 0xafbf0c01;
     readonly Action<int, string> report;
@@ -132,7 +135,7 @@ internal sealed partial class Installer {
                 long table = r.ReadUInt32();
                 if (table % 32 != 0 || table > 16777216 || table + 8 > s.Length) throw new InvalidDataException("Invalid RPK table.");
                 for (int i = 0; i < table; i += 32) {
-                    string name = Latin.GetString(r.ReadBytes(16)).TrimEnd('\0');
+                    string name = Latin.GetString(r.ReadBytes(16)).TrimEnd(NullPadding);
                     long pos = 8 + table + r.ReadUInt32(), size = r.ReadUInt32();
                     if (r.ReadUInt64() != 0 || name.Length == 0 || name.Contains("\0") || pos + size > s.Length)
                         throw new InvalidDataException("Invalid RPK entry " + name);
@@ -222,8 +225,9 @@ internal sealed partial class Installer {
 
     internal static string Destination(string parent) {
         string folder = Absolute(parent);
-        if (String.Equals(Path.GetFileName(folder.TrimEnd('\\')), Folder, StringComparison.OrdinalIgnoreCase))
-            return folder.TrimEnd('\\');
+        string trimmed = folder.TrimEnd(DirectoryEnd);
+        if (String.Equals(Path.GetFileName(trimmed), Folder, StringComparison.OrdinalIgnoreCase))
+            return trimmed;
         return Path.Combine(folder, Folder);
     }
 
@@ -238,7 +242,7 @@ internal sealed partial class Installer {
         }
         string output = Destination(parent);
         if (output.Length > 150) throw new IOException("Choose a shorter installation path so the game and saves will fit.");
-        if ((output + "\\").StartsWith(game.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase))
+        if ((output + "\\").StartsWith(game.TrimEnd(DirectoryEnd) + "\\", StringComparison.OrdinalIgnoreCase))
             throw new IOException("Choose a location outside your Steam game folder.");
         if (Directory.Exists(output) || File.Exists(output))
             throw new IOException("This installation already exists. Open its launcher or choose another location.\n\n" + output);

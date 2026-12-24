@@ -4,4 +4,4 @@ using System.Reflection;
 [assembly: AssemblyProduct("Hell Mode Co-op")]
 [assembly: AssemblyVersion("0.3.2.0")]
 [assembly: AssemblyFileVersion("0.3.2.0")]
-[assembly: AssemblyInformationalVersion("0.3.2-alpha")]
+[assembly: AssemblyInformationalVersion("0.3.2-alpha+net48.1")]

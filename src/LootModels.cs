@@ -64,8 +64,9 @@ internal static class LootModels {
     static int Read(byte[] data, int at) {
         return BitConverter.ToInt32(data, at);
     }
+    static readonly char[] NullPadding = { '\0' };
     static string Field(byte[] data, int at) {
-        return Encoding.ASCII.GetString(data, at, 16).TrimEnd('\0');
+        return Encoding.ASCII.GetString(data, at, 16).TrimEnd(NullPadding);
     }
 
     internal static int Repair(string file, byte[] data, bool from021 = false) {

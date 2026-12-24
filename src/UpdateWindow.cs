@@ -24,6 +24,9 @@ internal sealed class UpdateWindow : Form {
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.Run(new UpdateWindow());
+            } catch (Exception ex) {
+                MessageBox.Show(ex.GetBaseException().Message, "Hell Mode Co-op Update",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             } finally { guard.ReleaseMutex(); }
         }
     }
@@ -64,7 +67,7 @@ internal sealed class UpdateWindow : Form {
             Path.Combine(new Selection().Parent, Installer.Folder) }) {
             if (File.Exists(Path.Combine(root, Installer.Launcher)) &&
                 File.Exists(Path.Combine(root, "Game", "Resource.rpk"))) {
-                installed.Text = root.TrimEnd('\\');
+                installed.Text = root.TrimEnd(new char[] { '\\' });
                 break;
             }
         }
